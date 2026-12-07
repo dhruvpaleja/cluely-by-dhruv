@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Cluely sets its whole site in Geist; tokens read from cluely.com's own HTML and CSS */
+@theme {
+  --color-page: #f6f7f9;
+  --color-ink: #19191d;
+  --color-char: #20212a;
+  --color-bar: #36393f;
+  --color-slate: #3d4150;
+  --color-navy: #263043;
+  --color-mute: #8c929d;
+  --color-cream: #f3e9c9;
+  --color-amber: #f2a51a;
+  --color-brick: #d8442f;
+  --color-blue: #2f6bf0;
+  --color-sky: #6f9bf7;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html { background: var(--color-page); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+::selection { background: var(--color-blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 10px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes caret { 50% { opacity: 0; } }
+.caret::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
+/* the frosted dark bar Cluely's app floats over a meeting */
+.glass { background: linear-gradient(180deg, rgba(54,57,63,.86), rgba(32,33,42,.92)); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 24px 60px -20px rgba(9,12,30,.55); }
+/* their blue "Get Cluely" button */
+.cta { background: linear-gradient(180deg, #4d86ff, #2f6bf0); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 24px -6px rgba(47,107,240,.65); }
+.cta:hover { background: linear-gradient(180deg, #5b90ff, #2a62e0); }
+mark { background: #ffe9b8; color: inherit; padding: 0 .15em; border-radius: 4px; }
+mark.bad { background: #ffdcd5; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
